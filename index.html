@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="hi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Med Hospital - Front Desk Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏥 Med Hospital</h1>
+            <p class="subtitle">Front Desk Assistant - Patient Registration</p>
+        </div>
+
+        <div class="avatar-container">
+            <div class="avatar" id="avatar">
+                <!-- D-ID Video Avatar (Real Lip-Sync) -->
+                <video id="didVideo" class="did-video-player" autoplay playsinline muted style="display:none;"></video>
+
+                <!-- Fallback: Static Photo-based Avatar -->
+                <div class="avatar-image-container" id="staticAvatar">
+                    <!-- Avatar photo will be set via CSS background -->
+                    <div class="avatar-photo"></div>
+
+                    <!-- Animated elements overlay -->
+                    <div class="avatar-overlay">
+                        <!-- Breathing indicator -->
+                        <div class="breathing-indicator"></div>
+                    </div>
+
+                    <!-- Keep SVG as fallback (hidden by default) -->
+                    <svg viewBox="0 0 200 280" class="avatar-svg" style="display:none;">
+                        <!-- Head and Face -->
+                        <defs>
+                            <linearGradient id="skinGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" style="stop-color:#D4A574;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#B8936E;stop-opacity:1" />
+                            </linearGradient>
+                            <radialGradient id="eyeGradient">
+                                <stop offset="0%" style="stop-color:#3B2621;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#1A1209;stop-opacity:1" />
+                            </radialGradient>
+                        </defs>
+
+                        <!-- Neck and Shoulders -->
+                        <rect x="75" y="200" width="50" height="50" fill="url(#skinGradient)" rx="10" />
+                        <ellipse cx="100" cy="230" rx="70" ry="30" fill="#2C5F7C" />
+
+                        <!-- Head Shape -->
+                        <ellipse cx="100" cy="110" rx="60" ry="75" fill="url(#skinGradient)" />
+
+                        <!-- Hair -->
+                        <path
+                            d="M 45 100 Q 40 60, 60 40 Q 80 25, 100 30 Q 120 25, 140 40 Q 160 60, 155 100 L 155 110 Q 150 80, 100 75 Q 50 80, 45 110 Z"
+                            fill="#2C2416" />
+                        <ellipse cx="100" cy="50" rx="50" ry="30" fill="#2C2416" />
+
+                        <!-- Ears -->
+                        <ellipse cx="40" cy="110" rx="8" ry="15" fill="#C49968" />
+                        <ellipse cx="160" cy="110" rx="8" ry="15" fill="#C49968" />
+
+                        <!-- Eyes -->
+                        <g class="eyes" id="eyes">
+                            <ellipse class="eye-white left" cx="75" cy="100" rx="12" ry="10" fill="white" />
+                            <ellipse class="eye-white right" cx="125" cy="100" rx="12" ry="10" fill="white" />
+                            <circle class="pupil left-pupil" cx="75" cy="100" r="6" fill="url(#eyeGradient)" />
+                            <circle class="pupil right-pupil" cx="125" cy="100" r="6" fill="url(#eyeGradient)" />
+                            <circle class="eye-shine left" cx="77" cy="98" r="2" fill="white" opacity="0.8" />
+                            <circle class="eye-shine right" cx="127" cy="98" r="2" fill="white" opacity="0.8" />
+                        </g>
+
+                        <!-- Eyebrows -->
+                        <path d="M 60 88 Q 75 85, 88 88" stroke="#2C2416" stroke-width="3" fill="none"
+                            stroke-linecap="round" />
+                        <path d="M 112 88 Q 125 85, 140 88" stroke="#2C2416" stroke-width="3" fill="none"
+                            stroke-linecap="round" />
+
+                        <!-- Nose -->
+                        <path d="M 100 105 L 95 125 L 100 128 L 105 125 Z" fill="#B8936E" />
+                        <ellipse cx="93" cy="126" rx="3" ry="4" fill="#9D7A5D" />
+                        <ellipse cx="107" cy="126" rx="3" ry="4" fill="#9D7A5D" />
+
+                        <!-- Mouth -->
+                        <g id="mouth-group">
+                            <path id="mouth-path" d="M 80 145 Q 100 150, 120 145" stroke="#8B4545" stroke-width="3"
+                                fill="none" stroke-linecap="round" />
+                            <path id="mouth-fill" d="M 80 145 Q 100 155, 120 145 Q 100 150, 80 145" fill="#C96868"
+                                opacity="0" />
+                        </g>
+
+                        <!-- Facial Hair / Beard Shadow -->
+                        <ellipse cx="100" cy="155" rx="35" ry="25" fill="#2C2416" opacity="0.1" />
+
+                        <!-- Shirt -->
+                        <path d="M 30 230 Q 50 220, 75 200 L 85 250 L 30 270 Z" fill="#1E4D6B" />
+                        <path d="M 170 230 Q 150 220, 125 200 L 115 250 L 170 270 Z" fill="#1E4D6B" />
+                        <rect x="85" y="200" width="30" height="80" fill="#2C5F7C" />
+
+                        <!-- Collar -->
+                        <path d="M 85 200 L 80 220 L 90 225 Z" fill="#1E4D6B" />
+                        <path d="M 115 200 L 120 220 L 110 225 Z" fill="#1E4D6B" />
+                    </svg>
+                </div>
+
+                <div class="sound-waves" id="soundWaves">
+                    <div class="wave"></div>
+                    <div class="wave"></div>
+                    <div class="wave"></div>
+                </div>
+
+                <div class="thinking-indicator" id="thinkingIndicator">
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="conversation-area">
+            <div class="message-box" id="messageBox">
+                <div class="message welcome-message">
+                    👋 Welcome to Med Hospital! कृपया माइक्रोफोन (🎤) या टेक्स्ट (⌨️) बटन दबाकर शुरू करें।
+                </div>
+            </div>
+
+            <!-- Patient Info Display Panel -->
+            <div class="patient-info-panel" id="patientInfoPanel" style="display: none;">
+                <h4>📋 Patient Information</h4>
+                <div class="patient-details" id="patientDetails"></div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button class="btn btn-primary" id="startBtn">
+                <span class="btn-icon">🎤</span>
+                <span class="btn-text">बोलना शुरू करें</span>
+            </button>
+            <button class="btn btn-secondary" id="stopBtn" disabled>
+                <span class="btn-icon">⏹️</span>
+                <span class="btn-text">रुकें</span>
+            </button>
+            <button class="btn btn-info" id="textInputBtn">
+                <span class="btn-icon">⌨️</span>
+                <span class="btn-text">टेक्स्ट लिखें</span>
+            </button>
+        </div>
+
+        <div class="text-input-container" id="textInputContainer" style="display: none;">
+            <input type="text" id="textInput" placeholder="यहाँ अपना संदेश लिखें..." />
+            <button class="btn btn-primary" id="sendTextBtn">भेजें</button>
+        </div>
+
+        <div class="status" id="status">
+            <span class="status-indicator"></span>
+            <span id="statusText">तैयार</span>
+        </div>
+
+        <div class="info-panel">
+            <h3>📋 Registration Process</h3>
+            <ul>
+                <li>👤 नाम (Name) और उम्र (Age) बताएं</li>
+                <li>🏠 पता (Address) और संपर्क जानकारी दें</li>
+                <li>🩺 अपनी समस्या / लक्षण बताएं</li>
+                <li>📝 पहले डॉक्टर से मिले हैं या नहीं बताएं</li>
+                <li>⚡ आपातकालीन स्थिति में तुरंत बताएं</li>
+                <li>🧘 इंतजार के दौरान wellness tips मिलेंगे</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

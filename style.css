@@ -1,0 +1,820 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    max-width: 800px;
+    width: 100%;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    padding: 40px;
+    animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    color: #667eea;
+    font-size: 2em;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #666;
+    font-size: 1em;
+}
+
+/* Avatar Styling - Realistic Photo-based */
+.avatar-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 30px 0;
+    position: relative;
+}
+
+.avatar {
+    width: 320px;
+    height: 420px;
+    position: relative;
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3),
+        0 0 0 1px rgba(255, 255, 255, 0.1);
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.avatar:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.4);
+}
+
+/* D-ID Video Player - REAL TALKING HEAD */
+.did-video-player {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 30px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 10;
+}
+
+/* Photo-based avatar - REALISTIC LOOK (Fallback) */
+.avatar-photo {
+    width: 100%;
+    height: 100%;
+    background-image: url('avatar.jpg');
+    background-size: cover;
+    background-position: center top;
+    background-repeat: no-repeat;
+    position: relative;
+    /* Realistic video quality effect */
+    filter: brightness(1.05) contrast(1.1) saturate(1.15);
+    transition: filter 0.3s ease;
+}
+
+/* Subtle vignette for depth */
+.avatar-photo::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(ellipse at center, transparent 40%, rgba(0, 0, 0, 0.15) 100%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Professional name badge overlay */
+.avatar-photo::after {
+    content: "राज - Front Desk Assistant";
+    font-size: 14px;
+    font-weight: 600;
+    color: white;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(10px);
+    padding: 8px 20px;
+    border-radius: 20px;
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    z-index: 2;
+}
+
+.avatar-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* Realistic breathing animation when idle (subtle chest movement) */
+.avatar:not(.speaking):not(.listening):not(.thinking) .avatar-photo {
+    animation: idle-breathing 4s ease-in-out infinite;
+}
+
+@keyframes idle-breathing {
+
+    0%,
+    100% {
+        transform: scale(1) translateY(0px);
+    }
+
+    50% {
+        transform: scale(1.002) translateY(-1px);
+    }
+}
+
+/* Breathing indicator bar */
+.breathing-indicator {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 3px;
+    background: linear-gradient(90deg,
+            transparent 0%,
+            rgba(255, 255, 255, 0.4) 20%,
+            rgba(255, 255, 255, 0.6) 50%,
+            rgba(255, 255, 255, 0.4) 80%,
+            transparent 100%);
+    border-radius: 2px;
+    animation: breathe-indicator 4s ease-in-out infinite;
+}
+
+@keyframes breathe-indicator {
+
+    0%,
+    100% {
+        width: 80px;
+        opacity: 0.4;
+    }
+
+    50% {
+        width: 100px;
+        opacity: 0.7;
+    }
+}
+
+.avatar-image-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+}
+
+.avatar-svg {
+    width: 90%;
+    height: 90%;
+    filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.1));
+}
+
+/* Eye Blinking Animation */
+.pupil {
+    animation: blink 4s infinite;
+}
+
+@keyframes blink {
+
+    0%,
+    48%,
+    52%,
+    100% {
+        transform: scaleY(1);
+    }
+
+    50% {
+        transform: scaleY(0.1);
+    }
+}
+
+/* Eye Movement */
+.eye-white {
+    transition: transform 0.2s ease;
+}
+
+/* Mouth Animation when speaking */
+/* Speaking State - ULTRA REALISTIC video avatar effect */
+.avatar.speaking .avatar-photo {
+    animation: realistic-speaking 0.4s ease-in-out infinite;
+    filter: brightness(1.1) contrast(1.15) saturate(1.2) !important;
+}
+
+/* Simulate face/mouth movement area */
+.avatar.speaking .avatar-overlay::before {
+    content: '';
+    position: absolute;
+    bottom: 35%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 80px;
+    background: radial-gradient(ellipse, rgba(102, 126, 234, 0.15) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: mouth-movement 0.3s ease-in-out infinite alternate;
+    z-index: 3;
+}
+
+/* Subtle lighting change when speaking (like real video) */
+.avatar.speaking .avatar-overlay::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(180deg,
+            rgba(255, 255, 255, 0.05) 0%,
+            transparent 30%,
+            rgba(0, 0, 0, 0.05) 100%);
+    animation: lighting-flicker 0.5s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 4;
+}
+
+/* Micro head movements */
+@keyframes realistic-speaking {
+    0% {
+        transform: scale(1) translateY(0px);
+    }
+
+    25% {
+        transform: scale(1.005) translateY(-1px);
+    }
+
+    50% {
+        transform: scale(1.01) translateY(0px);
+    }
+
+    75% {
+        transform: scale(1.005) translateY(-0.5px);
+    }
+
+    100% {
+        transform: scale(1) translateY(0px);
+    }
+}
+
+/* Mouth area movement simulation */
+@keyframes mouth-movement {
+    0% {
+        opacity: 0.1;
+        transform: translateX(-50%) scaleY(0.9);
+    }
+
+    100% {
+        opacity: 0.2;
+        transform: translateX(-50%) scaleY(1.1);
+    }
+}
+
+/* Lighting changes (like real video compression) */
+@keyframes lighting-flicker {
+
+    0%,
+    100% {
+        opacity: 0.3;
+    }
+
+    50% {
+        opacity: 0.7;
+    }
+}
+
+@keyframes talking {
+    0% {
+        d: path("M 80 145 Q 100 150, 120 145");
+    }
+
+    50% {
+        d: path("M 80 145 Q 100 155, 120 145");
+    }
+
+    100% {
+        d: path("M 80 148 Q 100 158, 120 148");
+    }
+}
+
+@keyframes mouthOpen {
+    0% {
+        opacity: 0.3;
+    }
+
+    100% {
+        opacity: 0.7;
+    }
+}
+
+/* Thinking Indicator */
+.thinking-indicator {
+    position: absolute;
+    top: -30px;
+    right: 20px;
+    display: none;
+    gap: 5px;
+    z-index: 10;
+}
+
+/* Listening State - Animated border */
+.avatar.listening .avatar-photo {
+    box-shadow: inset 0 0 30px rgba(102, 126, 234, 0.4);
+    animation: listening-pulse 2s ease-in-out infinite;
+}
+
+.avatar.listening .avatar-overlay::before {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: -4px;
+    right: -4px;
+    bottom: -4px;
+    border: 3px solid rgba(102, 126, 234, 0.6);
+    border-radius: 30px;
+    animation: listening-border 2s linear infinite;
+}
+
+@keyframes listening-pulse {
+
+    0%,
+    100% {
+        box-shadow: inset 0 0 30px rgba(102, 126, 234, 0.3);
+    }
+
+    50% {
+        box-shadow: inset 0 0 50px rgba(102, 126, 234, 0.6);
+    }
+}
+
+@keyframes listening-border {
+    0% {
+        border-color: rgba(102, 126, 234, 0.6);
+    }
+
+    50% {
+        border-color: rgba(102, 126, 234, 1);
+    }
+
+    100% {
+        border-color: rgba(102, 126, 234, 0.6);
+    }
+}
+
+/* Thinking State - Overlay indicator */
+.avatar.thinking .avatar-overlay::after {
+    content: '●●●';
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 24px;
+    color: white;
+    letter-spacing: 4px;
+    animation: thinking-dots 1.4s infinite;
+}
+
+@keyframes thinking-dots {
+
+    0%,
+    20% {
+        content: '●○○';
+    }
+
+    40% {
+        content: '○●○';
+    }
+
+    60%,
+    100% {
+        content: '○○●';
+    }
+}
+
+.avatar.thinking .thinking-indicator {
+    display: flex;
+}
+
+.thinking-indicator .dot {
+    width: 10px;
+    height: 10px;
+    background: #667eea;
+    border-radius: 50%;
+    animation: thinking-bounce 1.4s infinite ease-in-out both;
+}
+
+.thinking-indicator .dot:nth-child(1) {
+    animation-delay: -0.32s;
+}
+
+.thinking-indicator .dot:nth-child(2) {
+    animation-delay: -0.16s;
+}
+
+@keyframes thinking-bounce {
+
+    0%,
+    80%,
+    100% {
+        transform: scale(0);
+    }
+
+    40% {
+        transform: scale(1);
+    }
+}
+
+.sound-waves {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 250px;
+    height: 250px;
+    display: none;
+    pointer-events: none;
+}
+
+.avatar.speaking~.sound-waves,
+.avatar.listening .sound-waves {
+    display: block;
+}
+
+.wave {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 3px solid rgba(102, 126, 234, 0.4);
+    border-radius: 50%;
+    animation: ripple 1.5s infinite;
+}
+
+.wave:nth-child(2) {
+    animation-delay: 0.5s;
+}
+
+.wave:nth-child(3) {
+    animation-delay: 1s;
+}
+
+@keyframes ripple {
+    0% {
+        transform: scale(0.8);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(1.5);
+        opacity: 0;
+    }
+}
+
+/* Conversation Area */
+.conversation-area {
+    background: #f8f9fa;
+    border-radius: 15px;
+    padding: 20px;
+    margin: 20px 0;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.message-box {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.message {
+    padding: 15px;
+    border-radius: 10px;
+    max-width: 80%;
+    word-wrap: break-word;
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.message.user-message {
+    background: #667eea;
+    color: white;
+    align-self: flex-end;
+    margin-left: auto;
+}
+
+.message.bot-message {
+    background: #e9ecef;
+    color: #333;
+    align-self: flex-start;
+}
+
+.message.welcome-message {
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+    align-self: center;
+    text-align: center;
+    max-width: 100%;
+}
+
+/* Controls */
+.controls {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin: 20px 0;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 15px 30px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1em;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+    font-weight: 600;
+}
+
+.btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-primary {
+    background: #667eea;
+    color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: #5568d3;
+}
+
+.btn-secondary {
+    background: #dc3545;
+    color: white;
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background: #c82333;
+}
+
+.btn-info {
+    background: #17a2b8;
+    color: white;
+}
+
+.btn-info:hover:not(:disabled) {
+    background: #138496;
+}
+
+.btn-icon {
+    font-size: 1.2em;
+}
+
+/* Text Input Container */
+.text-input-container {
+    display: flex;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+#textInput {
+    flex: 1;
+    padding: 15px;
+    border: 2px solid #667eea;
+    border-radius: 10px;
+    font-size: 1em;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+#textInput:focus {
+    border-color: #764ba2;
+}
+
+/* Status */
+.status {
+    text-align: center;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 10px;
+    margin: 20px 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.status-indicator {
+    width: 12px;
+    height: 12px;
+    background: #28a745;
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+}
+
+.status.listening .status-indicator {
+    background: #ffc107;
+}
+
+.status.speaking .status-indicator {
+    background: #17a2b8;
+}
+
+.status.error .status-indicator {
+    background: #dc3545;
+}
+
+/* Info Panel */
+.info-panel {
+    background: #fff3cd;
+    border: 1px solid #ffc107;
+    border-radius: 10px;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+.info-panel h3 {
+    color: #856404;
+    margin-bottom: 15px;
+}
+
+.info-panel ul {
+    list-style: none;
+    padding: 0;
+}
+
+.info-panel li {
+    padding: 8px 0;
+    color: #856404;
+}
+
+/* Patient Info Panel */
+.patient-info-panel {
+    background: #d1ecf1;
+    border: 2px solid #17a2b8;
+    border-radius: 10px;
+    padding: 20px;
+    margin-top: 20px;
+    animation: slideIn 0.5s ease;
+}
+
+.patient-info-panel h4 {
+    color: #0c5460;
+    margin-bottom: 15px;
+    font-size: 1.2em;
+}
+
+.patient-details {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    font-size: 0.95em;
+}
+
+.patient-details .info-row {
+    display: flex;
+    padding: 8px 0;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.patient-details .info-row:last-child {
+    border-bottom: none;
+}
+
+.patient-details .info-label {
+    font-weight: 600;
+    color: #495057;
+    min-width: 150px;
+}
+
+.patient-details .info-value {
+    color: #212529;
+    flex: 1;
+}
+
+.patient-details .info-empty {
+    color: #6c757d;
+    font-style: italic;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+    .container {
+        padding: 20px;
+    }
+
+    .header h1 {
+        font-size: 1.5em;
+    }
+
+    .avatar {
+        width: 150px;
+        height: 150px;
+    }
+
+    .controls {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .text-input-container {
+        flex-direction: column;
+    }
+}
+
+/* Scrollbar Styling */
+.conversation-area::-webkit-scrollbar {
+    width: 8px;
+}
+
+.conversation-area::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+.conversation-area::-webkit-scrollbar-thumb {
+    background: #667eea;
+    border-radius: 10px;
+}
+
+.conversation-area::-webkit-scrollbar-thumb:hover {
+    background: #5568d3;
+}
